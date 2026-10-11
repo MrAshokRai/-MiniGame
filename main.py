@@ -14,18 +14,45 @@ games = {
 def main():
     while True:
         print("\n=== Mini Game ===")
-        print("1. Play Tic Tac Toe")
-        print("2. Play Rock Paper Scissors")
-        print("3. Play Guess the Number!")
-        print("0. Exit")
+        print("\n1. Play Tic Tac Toe")
+        print("\n2. Play Rock Paper Scissors")
+        print("\n3. Play Guess the Number!")
+        print("\n0. Exit")
         print("\n=== Welcome! Please select a game ===")
 
-        choice = input("Enter your choice of game").strip()
+        choice = input("\nEnter your choice of game\n").strip()
 
         if choice == '0':
-            print("Thanks for playing! Goodbye!")
+            print("\nThanks for playing! Goodbye!")
             break
 
         if choice not in games:
-            print("Invalid choice. Please select a valid game.")
+            print("\nInvalid choice. Please select a valid game.")
             continue
+
+        # Get the selected game's name and filename
+        game_name, game_file = games[choice]
+        game_path = BASE_DIR / game_file
+
+        # Check whether the game file exists
+        if not game_path.exists():
+            print(f"\nError: {game_name} file '{game_file}' not found.")
+            continue
+
+        # Launch the selected game
+        print(f"Launching {game_name}...\n")
+
+        try:
+            subprocess.run(
+                [sys.executable, str(game_path)],
+                check=False
+            )
+        except OSError as e:
+            print(f"\nError Launching the game: {e}")
+
+        print(f"\n{game_name} has ended. Returning to the main menu.")
+
+# Run the main menu
+
+if __name__ == "__main__":
+    main()
